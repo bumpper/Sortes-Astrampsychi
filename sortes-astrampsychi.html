@@ -423,13 +423,76 @@
 		@media (max-width: 640px) {
 			.page {
 				width: calc(100% - 32px);
-				padding-top: 84px;
+				padding-top: 96px;
 			}
-			.masthead h1 { font-size: 34px; }
-			.subtitle { font-size: 16px; }
-			.panel { padding: 22px 18px; border-radius: 8px; }
-			.parchment-container { height: auto; min-height: 230px; padding: 34px 22px; }
-			.answer-content p { font-size: 16px; }
+
+			/* Larger touch targets for the top controls */
+			.toggle-switch {
+				top: 17px;
+				right: 78px;
+				width: 64px;
+				height: 38px;
+				border-radius: 38px;
+			}
+			.toggle-switch::before {
+				top: 3px;
+				left: 2px;
+				width: 30px;
+				height: 30px;
+			}
+			.toggle-switch.active::before { transform: translateX(28px); }
+			.toggle-switch .mode-icon { width: 17px; height: 17px; }
+			.toggle-switch .sun { right: 9px; }
+			.toggle-switch .moon { left: 9px; }
+			.toggle-switch::after {
+				content: "";
+				position: absolute;
+				inset: -6px -4px;
+			}
+			.help-btn {
+				top: 12px;
+				right: 16px;
+				height: 48px;
+				min-width: 48px;
+				padding: 0 16px;
+				font-size: 20px;
+			}
+
+			/* Larger form controls */
+			#questionSelect {
+				height: 56px;
+				padding: 0 14px;
+				font-size: 18px;
+			}
+			#tossButton {
+				height: 56px;
+				margin-top: 18px;
+				font-size: 24px;
+			}
+			#resetButton {
+				height: 44px;
+				margin-top: 14px;
+				padding: 0 20px;
+				font-size: 16px;
+			}
+
+			/* Larger type throughout */
+			.eyebrow { font-size: 13px; margin-bottom: 14px; }
+			.masthead h1 { font-size: 38px; }
+			.subtitle { font-size: 19px; }
+			.ornament .diamond { width: 10px; height: 10px; }
+			.panel { padding: 24px 20px; border-radius: 8px; }
+			.section-label { font-size: 14px; margin-bottom: 18px; }
+			.field-label { font-size: 14px; margin-bottom: 10px; }
+			.hint { font-size: 19px; }
+			.question-display { font-size: 22px; }
+			.answer-eyebrow { font-size: 13px; letter-spacing: 0.16em; }
+			.parchment-container {
+				height: auto;
+				min-height: 300px;
+				padding: 38px 24px;
+			}
+			.answer-content p { font-size: 21px; line-height: 1.65; }
 		}
 
 	</style>
