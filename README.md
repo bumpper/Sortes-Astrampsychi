@@ -215,11 +215,11 @@ Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-
 
 - Download or sideload: `https://radius.center/sortes-astrampsychi/sortes-astrampsychi.apk` — copy it to the phone and tap it, or `adb install sortes-astrampsychi.apk`.
 - Package: `center.radius.sortesastrampsychi`; the signing certificate SHA-256 is verified through `https://radius.center/.well-known/assetlinks.json`.
-- Rebuilt on every release: bump `VERSION`, update the version badge and README, then run the Android build (`sortes-astrampsychi-android/build-apk.sh` on the maintainer's PC), which regenerates the APK as `sortes-astrampsychi.apk` and copies it into this folder.
+- Rebuilt on every release: bump `VERSION`, update the version badge and README, then run the Android build (`sortes-astrampsychi-android/build-apk.sh` on the maintainer's PC; the folder lives inside this one and is kept out of git and the web server by `.gitignore`), which regenerates the APK as `sortes-astrampsychi.apk` and copies it into this folder.
 
 ## iOS app
 
-`sortes-astrampsychi.ipa` is a small native WKWebView shell that loads the live site full-screen. Building an `.ipa` requires macOS with Xcode, so it is skipped on Windows and Linux; the project lives in `sortes-astrampsychi-ios/` and is ready to build as soon as it is opened on a Mac (`./build-ipa.sh`, which reads `VERSION` and copies the result here). Until then, iPhone and iPad users can install the same web app from Safari via **Share → Add to Home Screen**.
+`sortes-astrampsychi.ipa` is a small native WKWebView shell that loads the live site full-screen. Building an `.ipa` requires macOS with Xcode, so it is skipped on Windows and Linux; the project lives in `sortes-astrampsychi-ios/` (inside this folder, gitignored — do not upload it to the web server) and is ready to build as soon as it is opened on a Mac (`./build-ipa.sh`, which reads `VERSION` and copies the result here). Until then, iPhone and iPad users can install the same web app from Safari via **Share → Add to Home Screen**.
 
 ## Version history
 

@@ -1,0 +1,41 @@
+# Local packaging projects: contain the Android signing keystore and the macOS
+# Xcode project. Kept out of the repo and must not be uploaded to the web server.
+/sortes-astrampsychi-android/
+/sortes-astrampsychi-ios/
+
+#Run the following helpful git commands in the terminal:
+
+### ADD FILE TO REPO ###
+#git add index.html
+
+### TO REMOVE A FILE FROM THE REPO ###
+#git rm -r --cached .vscode
+#echo .vscode >> .gitignore
+#git commit -m "Ignore .vscode folder"
+#git push github main
+#git push gitlab main
+
+### FORCE PUSH CHANGES TO OVERWRITE REMOTE REPO ###
+#git push github --force --all
+#git push gitlab --force --all
+
+test.html
+test.htm
+.abacusai
+*.bak
+*.backup
+.vscode
+.git
+.gitattributes
+.gitignore
+*.download
+.htaccess
+httpd.conf
+Web.config
+backup/
+backups/
+old/
+original/
+src-tauri/target
+src-tauri/gen
+tauri/src/**/*
