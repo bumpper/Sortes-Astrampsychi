@@ -1,0 +1,19 @@
+{
+  "name": "Sortes Astrampsychi — Ancient Greek Oracle",
+  "short_name": "Sortes",
+  "description": "Consult the Sortes Astrampsychi, the ancient Greek oracle of Astrampsychos: choose one of 92 traditional questions, draw your lot, and read the answer.",
+  "id": "./",
+  "start_url": "./sortes-astrampsychi.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FCF8EE",
+  "theme_color": "#FCF8EE",
+  "categories": ["entertainment", "lifestyle", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

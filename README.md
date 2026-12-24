@@ -7,6 +7,8 @@ A digital re-creation of the *Sortes Astrampsychi*, a Greco-Roman divination han
 **Live oracle:** <https://radius.center/sortes-astrampsychi/sortes-astrampsychi.html>  
 **Help & full background:** [help.html](help.html)
 
+Current version: **1.4.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/sortes-astrampsychi/help.html).
+
 ---
 
 ## How to use it
@@ -156,14 +158,24 @@ The oracle offers ninety-two questions in the order and numbering of the edition
 - **Responsive and touch-friendly** — controls and text enlarge on small screens; no horizontal overflow.
 - **Accessible controls** — a proper `role="switch"` toggle with keyboard support, visible focus outlines, and `aria-live` results.
 - **Privacy by construction** — the only thing stored on your device is the theme preference.
+- **Version tracking** — a `VERSION` file is the single source of truth for the app, help page, README, Android APK and iOS app.
+- **Android app** — `sortes-astrampsychi.apk` packages the live site as a Trusted Web Activity (see [Android app](#android-app)).
+- **Self-host installer** — `INSTALL.sh` (macOS/Linux) and `INSTALL.ps1` (Windows) fetch the latest version from GitHub into a local web server.
 
 ## Project files
 
 | File | Purpose |
 | --- | --- |
 | `sortes-astrampsychi.html` | The oracle itself — the complete single-file app. |
-| `help.html` | Help, instructions, background, full question list, tips, and FAQ. |
+| `help.html` | Help, instructions, background, full question list, tips, FAQ, and the version badge at the top. |
 | `index.html` | Lightweight redirect so the directory URL opens the oracle with a proper mobile viewport. |
+| `VERSION` | Current app version (semantic `MAJOR.MINOR.PATCH`), read by the release process and the Android/iOS builds. |
+| `manifest.json`, `icons/` | Web app manifest and Android/PWA icons (192, 512, maskable 512). |
+| `sortes-astrampsychi.apk` | Android Trusted Web Activity package of the live app. |
+| `sortes-astrampsychi.ipa` | iOS WKWebView package (built on macOS with Xcode; see [iOS app](#ios-app)). |
+| `INSTALL.sh` | Installer for macOS and Linux. |
+| `INSTALL.ps1` | Installer for Windows. |
+| `og-image.png` | Social sharing card (1200×630). |
 | `parchment.png` | The parchment scroll used behind the answer. |
 | `DEMO.html` | Embed/demo wrapper that loads the live oracle in an iframe. |
 | `tauri/` | Optional Tauri desktop wrapper with build instructions. |
@@ -176,6 +188,60 @@ Open `sortes-astrampsychi.html` directly in a browser, or serve the folder:
 python -m http.server 8000
 # then visit http://localhost:8000/sortes-astrampsychi.html
 ```
+
+## Installing on a web server
+
+Two installers are included because Windows and Unix systems do not share a built-in scripting runtime — there is no single script that runs out of the box on all three:
+
+| OS | Script | Run it with |
+| --- | --- | --- |
+| Windows | `INSTALL.ps1` | PowerShell (as Administrator, so IIS and `C:\inetpub` can be written): `powershell -ExecutionPolicy Bypass -File .\INSTALL.ps1` |
+| macOS | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `bash INSTALL.sh`) |
+| Linux | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `sudo bash INSTALL.sh`) |
+
+Each script:
+
+1. Detects the operating system and package manager (apt, dnf, yum, pacman, zypper, Homebrew, winget/Chocolatey, IIS on Windows).
+2. Checks the pre-requirements — Git and a web server (Apache or Nginx on macOS/Linux, IIS on Windows). The oracle is a static HTML/JavaScript app, so it needs no Node.js, PHP or database.
+3. If something is missing, explains that it is needed and asks before installing the latest stable version. If it is already installed, checks whether a newer stable version is available and asks whether you would like to upgrade — the upgrade is optional.
+4. Clones the latest version of the app from `https://github.com/bumpper/Sortes-Astrampsychi.git` and copies it into the web server's document root in a folder named `sortes-astrampsychi`, e.g. `/var/www/html/sortes-astrampsychi`, `/Library/WebServer/Documents/sortes-astrampsychi`, or `C:\inetpub\wwwroot\sortes-astrampsychi`.
+5. Prints the installed version, folder, URL (`http://localhost/sortes-astrampsychi/`), help page and Android APK link when finished.
+
+Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-DryRun` show what would happen without changing anything, and `--webroot DIR` / `-WebRoot DIR` override the detected document root. `INSTALL.sh` also accepts `--server apache|nginx`.
+
+## Android app
+
+`sortes-astrampsychi.apk` is the Sortes Astrampsychi web app wrapped as an Android Trusted Web Activity, pointing at `https://radius.center/sortes-astrampsychi/`. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's `versionName` mirrors the web app's version (`VERSION`) and its `versionCode` is `major*10000 + minor*100 + patch`.
+
+- Download or sideload: `https://radius.center/sortes-astrampsychi/sortes-astrampsychi.apk` — copy it to the phone and tap it, or `adb install sortes-astrampsychi.apk`.
+- Package: `center.radius.sortesastrampsychi`; the signing certificate SHA-256 is verified through `https://radius.center/.well-known/assetlinks.json`.
+- Rebuilt on every release: bump `VERSION`, update the version badge and README, then run the Android build (`sortes-astrampsychi-android/build-apk.sh` on the maintainer's PC), which regenerates the APK as `sortes-astrampsychi.apk` and copies it into this folder.
+
+## iOS app
+
+`sortes-astrampsychi.ipa` is a small native WKWebView shell that loads the live site full-screen. Building an `.ipa` requires macOS with Xcode, so it is skipped on Windows and Linux; the project lives in `sortes-astrampsychi-ios/` and is ready to build as soon as it is opened on a Mac (`./build-ipa.sh`, which reads `VERSION` and copies the result here). Until then, iPhone and iPad users can install the same web app from Safari via **Share → Add to Home Screen**.
+
+## Version history
+
+Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor version, fixes and housekeeping bump the patch version. `VERSION` is the source of truth. On every update, the same number must be updated in all of these places:
+
+1. `VERSION`
+2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
+3. The version badge at the top of `help.html` and the `app-version` meta tags in `sortes-astrampsychi.html` and `help.html` (plus `softwareVersion` in the app's structured data)
+4. The Android `versionName` (via `sortes-astrampsychi-android/build-apk.sh`, which reads `VERSION`) — and the `.ipa` when building from macOS
+
+The app was unversioned until 1.4.0. Earlier versions below are reconstructed from the repository history:
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| 1.0.0 | 2025-10-02 | Initial release: the oracle with 92 traditional questions, the answers, and a parchment result panel |
+| 1.0.1 | 2025-11-09 | Tauri desktop wrapper configs; updated icon set |
+| 1.0.2 | 2026-07-14 | Visual Studio solution files added |
+| 1.1.0 | 2026-11-26 | Layout changes |
+| 1.2.0 | 2026-12-05 | Paper-editorial redesign: parchment palette, matched toggle and control styling, Answer button sizing |
+| 1.2.1 | 2026-12-06 | Mobile display: enlarged dropdown, buttons, switch, text and ornament; answer scrolls into view; mobile-friendly index redirect |
+| 1.3.0 | 2026-12-07 | Help page rebuilt; README added; SEO metadata, Open Graph, structured data and share image |
+| 1.4.0 | 2026-12-23 | Version tracking (`VERSION`) and version badge; PWA manifest and icons; installers (`INSTALL.sh`, `INSTALL.ps1`); Android APK; iOS project |
 
 ## A note on sources
 
