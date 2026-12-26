@@ -76,11 +76,11 @@ if ssh radius "test -d $HOST_CACHE"; then TARGET="$HOST_CACHE"; fi
 TAR="$HOST_WORK/sortes-astrampsychi-linux-$VERSION.tar.gz"
 ssh radius "cd $TARGET && { \
   ls -1 release/sortes-astrampsychi; \
-  ls -1 release/bundle/deb/*_amd64.deb; \
-  ls -1 release/bundle/rpm/*.x86_64.rpm; \
+  ls -1 'release/bundle/deb/Sortes Astrampsychi_${VERSION}_amd64.deb'; \
+  ls -1 'release/bundle/rpm/Sortes Astrampsychi-${VERSION}-1.x86_64.rpm'; \
   ls -1 aarch64-unknown-linux-gnu/release/sortes-astrampsychi; \
-  ls -1 aarch64-unknown-linux-gnu/release/bundle/deb/*_arm64.deb; \
-  ls -1 aarch64-unknown-linux-gnu/release/bundle/rpm/*.aarch64.rpm; \
+  ls -1 'aarch64-unknown-linux-gnu/release/bundle/deb/Sortes Astrampsychi_${VERSION}_arm64.deb'; \
+  ls -1 'aarch64-unknown-linux-gnu/release/bundle/rpm/Sortes Astrampsychi-${VERSION}-1.aarch64.rpm'; \
 } > $HOST_WORK/artifacts.txt && tar -czf $TAR -T $HOST_WORK/artifacts.txt"
 scp -q "radius:$TAR" "$APP_DIR/.sortes-astrampsychi-linux-$VERSION.tar.gz"
 
@@ -88,22 +88,28 @@ STAGE="$(mktemp -d)"
 tar -xzf "$APP_DIR/.sortes-astrampsychi-linux-$VERSION.tar.gz" -C "$STAGE"
 rm -f "$APP_DIR/.sortes-astrampsychi-linux-$VERSION.tar.gz"
 
-# Git Bash rewrites `cp src sortes-astrampsychi` to `sortes-astrampsychi.exe` when that file exists
-# (and to `sortes-astrampsychi-arm64.exe` for `sortes-astrampsychi-arm64`); copy literally via PowerShell there.
+# On Windows, cp and cygpath rewrite an extensionless `sortes-astrampsychi` to the existing
+# `sortes-astrampsychi.exe` (same for `-arm64`). Build the destination path in PowerShell from
+# the plain directory + literal filename instead.
 copy_to_app() {
+  local src_dir dst_dir src_name dst_name
+  src_dir="$(cd "$(dirname "$1")" && pwd)"
+  src_name="$(basename "$1")"
+  dst_dir="$(dirname "$2")"
+  dst_name="$(basename "$2")"
   case "$(uname -s)" in
     MINGW*|MSYS*|CYGWIN*)
-      powershell.exe -NoProfile -Command "Copy-Item -LiteralPath '$(cygpath -w "$1")' -Destination '$(cygpath -w "$2")' -Force" ;;
+      powershell.exe -NoProfile -Command "Copy-Item -LiteralPath '$(cygpath -w "$src_dir")\\$src_name' -Destination '$(cygpath -w "$dst_dir")\\$dst_name' -Force" ;;
     *) cp "$1" "$2" ;;
   esac
 }
 
 copy_to_app "$STAGE/release/sortes-astrampsychi" "$APP_DIR/sortes-astrampsychi"
-copy_to_app "$STAGE"/release/bundle/deb/*_amd64.deb "$APP_DIR/sortes-astrampsychi.deb"
-copy_to_app "$STAGE"/release/bundle/rpm/*.x86_64.rpm "$APP_DIR/sortes-astrampsychi.rpm"
+copy_to_app "$STAGE/release/bundle/deb/Sortes Astrampsychi_${VERSION}_amd64.deb" "$APP_DIR/sortes-astrampsychi.deb"
+copy_to_app "$STAGE/release/bundle/rpm/Sortes Astrampsychi-${VERSION}-1.x86_64.rpm" "$APP_DIR/sortes-astrampsychi.rpm"
 copy_to_app "$STAGE/aarch64-unknown-linux-gnu/release/sortes-astrampsychi" "$APP_DIR/sortes-astrampsychi-arm64"
-copy_to_app "$STAGE"/aarch64-unknown-linux-gnu/release/bundle/deb/*_arm64.deb "$APP_DIR/sortes-astrampsychi-arm64.deb"
-copy_to_app "$STAGE"/aarch64-unknown-linux-gnu/release/bundle/rpm/*.aarch64.rpm "$APP_DIR/sortes-astrampsychi-arm64.rpm"
+copy_to_app "$STAGE/aarch64-unknown-linux-gnu/release/bundle/deb/Sortes Astrampsychi_${VERSION}_arm64.deb" "$APP_DIR/sortes-astrampsychi-arm64.deb"
+copy_to_app "$STAGE/aarch64-unknown-linux-gnu/release/bundle/rpm/Sortes Astrampsychi-${VERSION}-1.aarch64.rpm" "$APP_DIR/sortes-astrampsychi-arm64.rpm"
 rm -rf "$STAGE"
 
 chmod +x "$APP_DIR/sortes-astrampsychi" "$APP_DIR/sortes-astrampsychi-arm64"

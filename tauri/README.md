@@ -65,9 +65,10 @@ the Cargo package (`sortes-astrampsychi` / `sortes-astrampsychi.exe`) and the
 Linux bundles after the product name (`Sortes Astrampsychi_<version>_amd64.deb`,
 `Sortes Astrampsychi-<version>-1.aarch64.rpm`); the copies in the app folder are
 renamed to the plain `sortes-astrampsychi` names above. `build-linux-vps.sh`
-copies the Linux files with PowerShell on Windows because Git Bash otherwise
-redirects `cp … ../sortes-astrampsychi` into `../sortes-astrampsychi.exe` (and
-`../sortes-astrampsychi-arm64` into `../sortes-astrampsychi-arm64.exe`).
+copies the Linux files with PowerShell on Windows because both `cp` and
+`cygpath` otherwise rewrite an extensionless `sortes-astrampsychi` into the
+existing `../sortes-astrampsychi.exe` (and `../sortes-astrampsychi-arm64` into
+`../sortes-astrampsychi-arm64.exe`), overwriting the Windows builds.
 
 ## Windows (standalone .exe)
 
