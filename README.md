@@ -158,8 +158,9 @@ The oracle offers ninety-two questions in the order and numbering of the edition
 - **Responsive and touch-friendly** — controls and text enlarge on small screens; no horizontal overflow.
 - **Accessible controls** — a proper `role="switch"` toggle with keyboard support, visible focus outlines, and `aria-live` results.
 - **Privacy by construction** — the only thing stored on your device is the theme preference.
-- **Version tracking** — a `VERSION` file is the single source of truth for the app, help page, README, Android APK and iOS app.
+- **Version tracking** — a `VERSION` file is the single source of truth for the app, help page, README, Android APK, iOS app and desktop builds.
 - **Android app** — `sortes-astrampsychi.apk` packages the live site as a Trusted Web Activity (see [Android app](#android-app)).
+- **Desktop app** — Tauri 2 desktop builds with the web app embedded for offline use: standalone Windows `.exe` (x64 and ARM64), Linux binary/`.deb`/`.rpm` (x64 and ARM64) and macOS `.dmg` instructions (see [Desktop app](#desktop-app)).
 - **Self-host installer** — `INSTALL.sh` (macOS/Linux) and `INSTALL.ps1` (Windows) fetch the latest version from GitHub into a local web server.
 
 ## Project files
@@ -173,12 +174,15 @@ The oracle offers ninety-two questions in the order and numbering of the edition
 | `manifest.json`, `icons/` | Web app manifest and Android/PWA icons (192, 512, maskable 512). |
 | `sortes-astrampsychi.apk` | Android Trusted Web Activity package of the live app. |
 | `sortes-astrampsychi.ipa` | iOS WKWebView package (built on macOS with Xcode; see [iOS app](#ios-app)). |
+| `sortes-astrampsychi.exe`, `sortes-astrampsychi-arm64.exe` | Standalone Windows desktop builds (x64 and ARM64; see [Desktop app](#desktop-app)). |
+| `sortes-astrampsychi`, `sortes-astrampsychi.deb`, `sortes-astrampsychi.rpm` | Linux desktop builds, x64 (see [Desktop app](#desktop-app)). |
+| `sortes-astrampsychi-arm64`, `sortes-astrampsychi-arm64.deb`, `sortes-astrampsychi-arm64.rpm` | Linux desktop builds, ARM64 (see [Desktop app](#desktop-app)). |
 | `INSTALL.sh` | Installer for macOS and Linux. |
 | `INSTALL.ps1` | Installer for Windows. |
 | `og-image.png` | Social sharing card (1200×630). |
 | `parchment.png` | The parchment scroll used behind the answer. |
 | `DEMO.html` | Embed/demo wrapper that loads the live oracle in an iframe. |
-| `tauri/` | Optional Tauri desktop wrapper with build instructions. |
+| `tauri/` | Tauri 2.13.1 desktop project (synced copy of the web app, build scripts, ARM64 instructions; see [tauri/README.md](tauri/README.md)). |
 
 ## Running locally
 
@@ -209,6 +213,21 @@ Each script:
 
 Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-DryRun` show what would happen without changing anything, and `--webroot DIR` / `-WebRoot DIR` override the detected document root. `INSTALL.sh` also accepts `--server apache|nginx`.
 
+## Desktop app
+
+The [`tauri/`](tauri/) folder holds a Tauri 2.13.1 desktop shell that embeds a synced copy of the web app, so the desktop builds run offline from a single native file. Release binaries are saved in this folder, next to `sortes-astrampsychi.html`:
+
+| OS | Architecture | File |
+| --- | --- | --- |
+| Windows | x64 | `sortes-astrampsychi.exe` (standalone, no installer) |
+| Windows | ARM64 | `sortes-astrampsychi-arm64.exe` (standalone, no installer) |
+| Linux | x64 | `sortes-astrampsychi` (binary), `sortes-astrampsychi.deb`, `sortes-astrampsychi.rpm` |
+| Linux | ARM64 | `sortes-astrampsychi-arm64`, `sortes-astrampsychi-arm64.deb`, `sortes-astrampsychi-arm64.rpm` |
+| macOS | Apple Silicon | `sortes-astrampsychi-arm64.dmg` (built on a Mac) |
+| macOS | Intel | `sortes-astrampsychi.dmg` (built on a Mac) |
+
+ARM64 files carry the `-arm64` suffix. The Windows builds are produced on Windows, the Linux x64 and ARM64 packages are built on the VPS with `tauri/scripts/build-linux-vps.sh`, and the macOS disk images are built on a Mac (Tauri needs the macOS SDK, so no placeholder files are shipped here). After any web app update, bump `VERSION`, run `tauri/scripts/sync-web.sh` (it refreshes `tauri/src/` and the Tauri version fields), and rebuild the binaries. Full commands, including the ARM64 cross-compile setup for every OS, are in [tauri/README.md](tauri/README.md).
+
 ## Android app
 
 `sortes-astrampsychi.apk` is the Sortes Astrampsychi web app wrapped as an Android Trusted Web Activity, pointing at `https://radius.center/sortes-astrampsychi/`. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's `versionName` mirrors the web app's version (`VERSION`) and its `versionCode` is `major*10000 + minor*100 + patch`.
@@ -229,6 +248,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `sortes-astrampsychi.html` and `help.html` (plus `softwareVersion` in the app's structured data)
 4. The Android `versionName` (via `sortes-astrampsychi-android/build-apk.sh`, which reads `VERSION`) — and the `.ipa` when building from macOS
+5. The desktop builds — run `tauri/scripts/sync-web.sh` (copies the web app into `tauri/src/` and writes `VERSION` into the Tauri project files), then rebuild the Windows exes, the Linux files (`tauri/scripts/build-linux-vps.sh`), and on a Mac the `.dmg`s; see [tauri/README.md](tauri/README.md)
 
 The app was unversioned until 1.4.0. Earlier versions below are reconstructed from the repository history:
 
@@ -241,7 +261,7 @@ The app was unversioned until 1.4.0. Earlier versions below are reconstructed fr
 | 1.2.0 | 2026-12-05 | Paper-editorial redesign: parchment palette, matched toggle and control styling, Answer button sizing |
 | 1.2.1 | 2026-12-06 | Mobile display: enlarged dropdown, buttons, switch, text and ornament; answer scrolls into view; mobile-friendly index redirect |
 | 1.3.0 | 2026-12-07 | Help page rebuilt; README added; SEO metadata, Open Graph, structured data and share image |
-| 1.4.0 | 2026-12-23 | Version tracking (`VERSION`) and version badge; PWA manifest and icons; installers (`INSTALL.sh`, `INSTALL.ps1`); Android APK; iOS project |
+| 1.4.0 | 2026-12-23 | Version tracking (`VERSION`) and version badge; PWA manifest and icons; installers (`INSTALL.sh`, `INSTALL.ps1`); Android APK; iOS project; Tauri 2.13.1 desktop project refreshed with the 1.4.0 web app — standalone Windows exes (x64 and ARM64), Linux binaries/`.deb`/`.rpm` (x64 and ARM64, built via the VPS), macOS `.dmg` build instructions |
 
 ## A note on sources
 

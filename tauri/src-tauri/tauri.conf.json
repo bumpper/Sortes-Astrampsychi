@@ -1,17 +1,16 @@
 {
   "$schema": "https://schema.tauri.app/config/2.0",
-  "productName": "Sortes-Astrampsychi",
-  "version": "1.0.0",
+  "productName": "Sortes Astrampsychi",
+  "version": "1.4.0",
   "identifier": "center.radius.sortesastrampsychi",
   "build": {
     "beforeDevCommand": "",
     "beforeBuildCommand": "",
-    "devUrl": "../src",
     "frontendDist": "../src"
   },
   "bundle": {
     "active": true,
-    "targets": ["msi", "nsis", "deb", "rpm", "dmg", "app"],
+    "targets": "all",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -28,8 +27,10 @@
       },
       "nsis": {
         "installerIcon": "icons/icon.ico",
-        "installMode": "perUser",
-        "languages": ["en-US"],
+        "installMode": "currentUser",
+        "languages": [
+          "en-US"
+        ],
         "displayLanguageSelector": false
       }
     },
@@ -53,8 +54,8 @@
     "externalBin": [],
     "copyright": "Copyright © 2025 Radius.Center",
     "category": "Utility",
-    "shortDescription": "Ancient Greek Oracle Divination Tool",
-    "longDescription": "Consult the ancient Sortes Astrampsychi oracle for divine guidance. This classical Greek divination system features over 100 traditional questions and mystical answers, providing spiritual guidance through an authentic ancient oracle experience with dark mode support."
+    "shortDescription": "Sortes Astrampsychi - Ancient Greek Oracle",
+    "longDescription": "Consult the Sortes Astrampsychi, the ancient Greek oracle of Astrampsychos: choose one of 92 traditional questions, draw your lot, and read the answer on a parchment scroll. Includes dark and light themes, a searchable guide to the questions, and fully offline use."
   },
   "app": {
     "windows": [
@@ -70,11 +71,7 @@
       }
     ],
     "security": {
-      "csp": null,
-      "assetProtocol": {
-        "enable": true,
-        "scope": ["**"]
-      }
+      "csp": null
     }
   }
 }

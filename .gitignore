@@ -36,6 +36,7 @@ backup/
 backups/
 old/
 original/
-src-tauri/target
-src-tauri/gen
-tauri/src/**/*
+# Tauri build artifacts (tauri/src is the tracked synced copy of the web app)
+tauri/node_modules/
+tauri/src-tauri/target/
+tauri/src-tauri/gen/
